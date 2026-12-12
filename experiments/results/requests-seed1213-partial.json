@@ -1,0 +1,180 @@
+{
+ "seed": 1213,
+ "baseline": {
+  "exit": 0,
+  "seconds": 73.47,
+  "tests": 635,
+  "failed": [],
+  "summary": "619 passed, 15 skipped, 1 xfailed, 18 warnings in 72.57s (0:01:12)"
+ },
+ "records": "/Users/woos/Documents/Codex/2026-12-13/python-map-rebuild/records/requests.json",
+ "requestsCommit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+ "rows": [
+  {
+   "mutant": "src/requests/utils.py:564:32:1->2",
+   "path": "src/requests/utils.py",
+   "line": 564,
+   "before": "value = param[idx + 1 :].strip(strip_chars)",
+   "after": "value = param[idx + 2 :].strip(strip_chars)",
+   "lineKind": "ran",
+   "recStatus": "recorded",
+   "recommended": 52,
+   "recRun": {
+    "exit": 1,
+    "seconds": 1.75,
+    "tests": 52,
+    "failed": [
+     "tests.test_utils::test__parse_content_type_header[application/json ; Charset=utf-8-expected2]",
+     "tests.test_utils::test__parse_content_type_header[application/json ; charset=utf-8-expected1]",
+     "tests.test_utils::test__parse_content_type_header[multipart/form-data; boundary = something ; \"boundary2=something_else\" ; no_equals -expected7]",
+     "tests.test_utils::test__parse_content_type_header[multipart/form-data; boundary = something ; 'boundary2=something_else' ; no_equals -expected6]",
+     "tests.test_utils::test_get_encoding_from_headers[value1-utf-8]"
+    ],
+    "summary": "5 failed, 47 passed in 0.82s"
+   },
+   "fullRun": {
+    "exit": 1,
+    "seconds": 73.37,
+    "tests": 635,
+    "failed": [
+     "tests.test_utils::test__parse_content_type_header[application/json ; charset=utf-8-expected1]",
+     "tests.test_utils::test__parse_content_type_header[application/json ; Charset=utf-8-expected2]",
+     "tests.test_utils::test__parse_content_type_header[multipart/form-data; boundary = something ; 'boundary2=something_else' ; no_equals -expected6]",
+     "tests.test_utils::test__parse_content_type_header[multipart/form-data; boundary = something ; \"boundary2=something_else\" ; no_equals -expected7]",
+     "tests.test_utils::test_get_encoding_from_headers[value1-utf-8]"
+    ],
+    "summary": "5 failed, 614 passed, 15 skipped, 1 xfailed, 18 warnings in 72.53s (0:01:12)"
+   },
+   "fullDetects": true,
+   "recDetects": true
+  },
+  {
+   "mutant": "src/requests/sessions.py:174:43:!=->==",
+   "path": "src/requests/sessions.py",
+   "line": 174,
+   "before": "changed_scheme = old_parsed.scheme != new_parsed.scheme",
+   "after": "changed_scheme = old_parsed.scheme == new_parsed.scheme",
+   "lineKind": "ran",
+   "recStatus": "recorded",
+   "recommended": 9,
+   "recRun": {
+    "exit": 1,
+    "seconds": 1.65,
+    "tests": 9,
+    "failed": [
+     "tests.test_requests.TestRequests::test_auth_is_retained_for_redirect_on_host",
+     "tests.test_requests.TestRequests::test_should_strip_auth_default_port[http://example.com/foo-http://example.com:80/bar]",
+     "tests.test_requests.TestRequests::test_should_strip_auth_default_port[http://example.com:80/foo-http://example.com/bar]",
+     "tests.test_requests.TestRequests::test_should_strip_auth_default_port[https://example.com/foo-https://example.com:443/bar]",
+     "tests.test_requests.TestRequests::test_should_strip_auth_default_port[https://example.com:443/foo-https://example.com/bar]",
+     "tests.test_requests.TestRequests::test_should_strip_auth_http_downgrade"
+    ],
+    "summary": "6 failed, 3 passed in 0.72s"
+   },
+   "fullRun": {
+    "exit": 1,
+    "seconds": 73.47,
+    "tests": 635,
+    "failed": [
+     "tests.test_requests.TestRequests::test_auth_is_retained_for_redirect_on_host",
+     "tests.test_requests.TestRequests::test_should_strip_auth_http_downgrade",
+     "tests.test_requests.TestRequests::test_should_strip_auth_default_port[https://example.com:443/foo-https://example.com/bar]",
+     "tests.test_requests.TestRequests::test_should_strip_auth_default_port[http://example.com:80/foo-http://example.com/bar]",
+     "tests.test_requests.TestRequests::test_should_strip_auth_default_port[https://example.com/foo-https://example.com:443/bar]",
+     "tests.test_requests.TestRequests::test_should_strip_auth_default_port[http://example.com/foo-http://example.com:80/bar]"
+    ],
+    "summary": "6 failed, 613 passed, 15 skipped, 1 xfailed, 18 warnings in 72.64s (0:01:12)"
+   },
+   "fullDetects": true,
+   "recDetects": true
+  },
+  {
+   "mutant": "src/requests/adapters.py:495:15:not->∅",
+   "path": "src/requests/adapters.py",
+   "line": 495,
+   "before": "if not proxy_url.host:",
+   "after": "if proxy_url.host:",
+   "lineKind": "ran",
+   "recStatus": "recorded",
+   "recommended": 15,
+   "recRun": {
+    "exit": 1,
+    "seconds": 2.34,
+    "tests": 15,
+    "failed": [
+     "tests.test_lowlevel::test_use_proxy_from_environment[ALL_PROXY-http]",
+     "tests.test_lowlevel::test_use_proxy_from_environment[ALL_PROXY-https]",
+     "tests.test_lowlevel::test_use_proxy_from_environment[HTTPS_PROXY-https]",
+     "tests.test_lowlevel::test_use_proxy_from_environment[HTTP_PROXY-http]",
+     "tests.test_lowlevel::test_use_proxy_from_environment[all_proxy-http]",
+     "tests.test_lowlevel::test_use_proxy_from_environment[all_proxy-https]",
+     "tests.test_lowlevel::test_use_proxy_from_environment[http_proxy-http]",
+     "tests.test_lowlevel::test_use_proxy_from_environment[https_proxy-https]",
+     "tests.test_requests.TestRequests::test_proxy_error",
+     "tests.test_requests.TestRequests::test_proxy_error_on_bad_url",
+     "tests.test_requests.TestRequests::test_respect_proxy_env_on_get",
+     "tests.test_requests.TestRequests::test_respect_proxy_env_on_request",
+     "tests.test_requests.TestRequests::test_respect_proxy_env_on_send_self_prepared_request",
+     "tests.test_requests.TestRequests::test_respect_proxy_env_on_send_session_prepared_request",
+     "tests.test_requests.TestRequests::test_respect_proxy_env_on_send_with_redirects"
+    ],
+    "summary": "15 failed in 1.22s"
+   },
+   "fullRun": {
+    "exit": 1,
+    "seconds": 69.74,
+    "tests": 635,
+    "failed": [
+     "tests.test_lowlevel::test_use_proxy_from_environment[http_proxy-http]",
+     "tests.test_lowlevel::test_use_proxy_from_environment[https_proxy-https]",
+     "tests.test_lowlevel::test_use_proxy_from_environment[all_proxy-http]",
+     "tests.test_lowlevel::test_use_proxy_from_environment[all_proxy-https]",
+     "tests.test_lowlevel::test_use_proxy_from_environment[HTTP_PROXY-http]",
+     "tests.test_lowlevel::test_use_proxy_from_environment[HTTPS_PROXY-https]",
+     "tests.test_lowlevel::test_use_proxy_from_environment[ALL_PROXY-http]",
+     "tests.test_lowlevel::test_use_proxy_from_environment[ALL_PROXY-https]",
+     "tests.test_requests.TestRequests::test_proxy_error",
+     "tests.test_requests.TestRequests::test_proxy_error_on_bad_url",
+     "tests.test_requests.TestRequests::test_respect_proxy_env_on_send_self_prepared_request",
+     "tests.test_requests.TestRequests::test_respect_proxy_env_on_send_session_prepared_request",
+     "tests.test_requests.TestRequests::test_respect_proxy_env_on_send_with_redirects",
+     "tests.test_requests.TestRequests::test_respect_proxy_env_on_get",
+     "tests.test_requests.TestRequests::test_respect_proxy_env_on_request"
+    ],
+    "summary": "15 failed, 604 passed, 15 skipped, 1 xfailed, 18 warnings in 68.83s (0:01:08)"
+   },
+   "fullDetects": true,
+   "recDetects": true
+  },
+  {
+   "mutant": "src/requests/utils.py:1023:20:0->1",
+   "path": "src/requests/utils.py",
+   "line": 1023,
+   "before": "if nullcount == 0:",
+   "after": "if nullcount == 1:",
+   "lineKind": "ran",
+   "recStatus": "recorded",
+   "recommended": 8,
+   "recRun": {
+    "exit": 1,
+    "seconds": 1.77,
+    "tests": 8,
+    "failed": [
+     "tests.test_utils.TestGuessJSONUTF::test_encoded[utf-8]"
+    ],
+    "summary": "1 failed, 7 passed in 0.71s"
+   },
+   "fullRun": {
+    "exit": 1,
+    "seconds": 73.49,
+    "tests": 635,
+    "failed": [
+     "tests.test_utils.TestGuessJSONUTF::test_encoded[utf-8]"
+    ],
+    "summary": "1 failed, 618 passed, 15 skipped, 1 xfailed, 18 warnings in 72.53s (0:01:12)"
+   },
+   "fullDetects": true,
+   "recDetects": true
+  }
+ ]
+}

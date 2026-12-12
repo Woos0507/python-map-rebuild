@@ -52,6 +52,25 @@ def main(path: str | None = None) -> int:
         f"| 실행 시간 중앙값 | 추천 {statistics.median(rec_secs):.1f}초 vs 전체 {statistics.median(full_secs):.1f}초 |",
         "",
     ]
+    tm_path = src.with_name(f"testmon-seed{data['seed']}.json")
+    tm = {r["mutant"]: r for r in json.loads(tm_path.read_text())["rows"]} if tm_path.exists() else {}
+    if tm and all(r["mutant"] in tm for r in rows):
+        t_caught = [r for r in full_caught if tm[r["mutant"]]["detects"]]
+        t_sel = [tm[r["mutant"]]["selected"] for r in ran]
+        t_secs = [tm[r["mutant"]]["run"]["seconds"] for r in ran]
+        lines += [
+            "## 기존 오픈소스 pytest-testmon과 비교 (같은 변경)",
+            "",
+            "| 항목 | 우리 추천 | pytest-testmon | 전체 테스트 |",
+            "|---|---:|---:|---:|",
+            f"| 전체가 잡은 {len(full_caught)}개 중 잡은 변경 | {len(both)} | {len(t_caught)} | {len(full_caught)} |",
+            f"| 고른 테스트 수 중앙값 | {statistics.median(rec_counts):.0f} | {statistics.median(t_sel):.0f} | {full_tests:.0f} |",
+            f"| 실행 시간 중앙값 | {statistics.median(rec_secs):.1f}초 | {statistics.median(t_secs):.1f}초 |"
+            f" {statistics.median(full_secs):.1f}초 |",
+            f"| 고른 이유를 줄 단위로 보여 주나 | 예 | 아니요 | – |",
+            f"| 고치기 전에 미리 볼 수 있나 | 예 | 아니요 (바꾼 뒤 실행) | – |",
+            "",
+        ]
     if rec_only:
         lines += [f"참고: 추천에서만 실패하고 전체에서는 통과한 변경 {len(rec_only)}개 (테스트 순서·상태 의존 가능성).", ""]
     lines += [
